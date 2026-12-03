@@ -25,22 +25,44 @@ button{font:inherit}
 .lc .err{color:#c0322b;font-size:13px;min-height:18px;margin-top:10px}
 /* shell */
 .app{display:flex;height:100vh}
-.sb{width:240px;flex-shrink:0;background:#141414;color:#e7e7e7;display:flex;flex-direction:column;padding:18px 12px;gap:2px;overflow-y:auto}
-.sb .logo{padding:2px 8px 16px}.sb .logo b{color:#fff}
-.sb .sec{font-size:11px;font-weight:700;letter-spacing:.08em;color:#8b8b8b;padding:16px 12px 6px}
-.it{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;font-size:14px;color:#e7e7e7}
-.it:hover{background:#262626}.it:focus-visible{outline:2px solid #ffd84a}
-.it.on{background:#ffd84a;color:#141414;font-weight:700}
-.it .bd{margin-left:auto;min-width:20px;height:20px;padding:0 7px;border-radius:999px;background:#ffd84a;color:#141414;font-size:11px;font-weight:800;display:grid;place-items:center}
-.it.on .bd{background:#141414;color:#ffd84a}
-.it.new{color:#ffd84a;font-weight:700}
-.sb .foot{margin-top:auto;border-top:1px solid #2a2a2a;padding:12px 8px 0;display:flex;flex-direction:column;gap:8px}
-.sb .user{display:flex;align-items:center;gap:10px}
-.sb .av{width:32px;height:32px;border-radius:50%;background:#2f2f2f;color:#ffd84a;display:grid;place-items:center;font-weight:800}
-.sb .user b{color:#fff;font-size:14px}.sb .user span{display:block;font-size:12px;color:#a3a3a3}
-.sb .acts{display:flex;gap:6px}
-.sb .acts button{all:unset;cursor:pointer;font-size:12.5px;color:#cfcfcf;padding:6px 10px;border:1px solid #333;border-radius:8px}
-.sb .acts button:hover{border-color:#ffd84a;color:#ffd84a}
+[hidden]{display:none!important}
+.sb{width:232px;flex-shrink:0;background:#141414;color:#e7e7e7;display:flex;flex-direction:column;transition:width .18s}
+.sb .hd{display:flex;align-items:center;gap:10px;padding:14px 12px 10px 14px}
+.sb .hd .logo{flex:1;min-width:0;padding:0}.sb .hd .logo i{width:32px;height:32px;font-size:15px;border-radius:9px;flex-shrink:0}
+.sb .hd .logo b{color:#fff;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.sb .hd .logo span{font-size:11.5px;white-space:nowrap}
+.ib{all:unset;cursor:pointer;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#9a9a9a;flex-shrink:0}
+.ib:hover{background:#262626;color:#ffd84a}.ib:focus-visible{outline:2px solid #ffd84a}
+.ib svg,.it svg{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sb .cta{all:unset;cursor:pointer;margin:2px 12px 8px;height:38px;border-radius:10px;background:#ffd84a;color:#141414;font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:6px}
+.sb .cta:hover{background:#ffe27a}.sb .cta.on{box-shadow:0 0 0 2px #141414,0 0 0 4px #ffd84a}.sb .cta svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.sb .ls{flex:1;min-height:0;overflow-y:auto;padding:0 10px 10px;scrollbar-width:thin;scrollbar-color:#333 transparent}
+.sb .sec{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.09em;color:#7d7d7d;padding:14px 8px 5px}
+.sb .sec:hover{color:#cfcfcf}.sb .sec svg{width:12px;height:12px;margin-left:auto;fill:none;stroke:currentColor;stroke-width:2.4;transition:transform .15s}
+.sb .sec.shut svg{transform:rotate(-90deg)}.sb .sec.shut+.grp{display:none}
+.it{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:11px;height:36px;padding:0 10px;border-radius:9px;font-size:13.5px;color:#d9d9d9;position:relative;white-space:nowrap}
+.it svg{color:#8f8f8f}.it:hover{background:#232323;color:#fff}.it:hover svg{color:#ffd84a}.it:focus-visible{outline:2px solid #ffd84a}
+.it.on{background:#2a2a2a;color:#fff;font-weight:700}.it.on svg{color:#ffd84a}
+.it.on::before{content:"";position:absolute;left:-10px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:#ffd84a}
+.it .t{overflow:hidden;text-overflow:ellipsis}
+.it .bd{margin-left:auto;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:#ffd84a;color:#141414;font-size:11px;font-weight:800;display:grid;place-items:center}
+.sb .foot{border-top:1px solid #262626;padding:10px 10px 12px 14px;display:flex;align-items:center;gap:10px}
+.sb .av{width:32px;height:32px;border-radius:50%;background:#2f2f2f;color:#ffd84a;display:grid;place-items:center;font-weight:800;font-size:13px;flex-shrink:0}
+.sb .who{flex:1;min-width:0}.sb .who b{color:#fff;font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sb .who span{display:block;font-size:11.5px;color:#9a9a9a}
+@media(min-width:861px){
+/* thu gọn chỉ còn biểu tượng */
+.app.mini .sb{width:68px}
+.app.mini .sb .hd{flex-direction:column;padding:14px 0 8px}
+.app.mini .sb .hd .logo>div,.app.mini .it .t,.app.mini .sb .cta .t,.app.mini .sb .who,.app.mini .sb .sec span,.app.mini .sb .sec svg{display:none}
+.app.mini .sb .cta{width:40px;margin:2px auto 8px;padding:0}
+.app.mini .sb .ls{padding:0 12px 10px}
+.app.mini .sb .sec{height:17px;padding:0;margin:4px 0;pointer-events:none}.app.mini .sb .sec::after{content:"";flex:1;height:1px;background:#2a2a2a}
+.app.mini .sb .sec.shut+.grp{display:block}
+.app.mini .it{justify-content:center;padding:0}.app.mini .it.on::before{left:-12px}
+.app.mini .it .bd{position:absolute;top:2px;right:0;min-width:16px;height:16px;font-size:10px;padding:0 4px}
+.app.mini .sb .foot{flex-direction:column;padding:10px 0 12px;gap:6px}
+}
+#mini svg{transition:transform .18s}.app.mini #mini svg{transform:rotate(180deg)}
 .main{flex:1;min-width:0;display:flex;flex-direction:column}
 .tb{height:56px;display:flex;align-items:center;gap:12px;padding:0 20px;background:#fff;border-bottom:1px solid #e3e7eb}
 .tb h1{margin:0;font-size:18px;font-weight:800}
@@ -54,6 +76,7 @@ button{font:inherit}
   .sb{position:fixed;inset:0 auto 0 0;z-index:20;transform:translateX(-100%);transition:transform .2s}
   .app.open .sb{transform:none;box-shadow:0 0 0 100vmax rgb(0 0 0/.4)}
   .menu{display:grid}
+  #mini{display:none}
 }
 </style>
 </head>
@@ -72,26 +95,36 @@ button{font:inherit}
 
 <div class="app" id="app" hidden>
   <nav class="sb" aria-label="Menu chính">
-    <div class="logo"><i>R</i><div><b>Robot Văn phòng</b><span>Kế toán · Chợ</span></div></div>
-    <button class="it" data-go="cho:tq">Trang chủ</button>
-    <div class="sec" data-ktsec>KẾ TOÁN</div>
-    <button class="it" data-go="kt:list" data-ktsec>Phiếu trình<span class="bd" id="bdKt" hidden></span></button>
-    <button class="it new" data-go="kt:new" data-ktsec>+ Tạo phiếu trình</button>
-    <button class="it" data-go="kt:report" data-ktsec>Báo cáo</button>
-    <button class="it" data-go="kt:archive" data-ktsec>Lưu trữ</button>
-    <button class="it" data-go="kt:settings" data-ktsec id="nvSet" hidden>Cài đặt</button>
-    <div class="sec">CHỢ</div>
-    <button class="it" data-go="cho:hd">Hóa đơn</button>
-    <button class="it" data-go="cho:mh">Theo mặt hàng</button>
-    <button class="it" data-go="cho:bth">Bảng tổng hợp</button>
-    <button class="it" data-go="cho:dc">Đối chiếu</button>
-    <button class="it" data-go="cho:bg">Bảng giá &amp; so sánh</button>
-    <button class="it" data-go="cho:dm">Danh mục hàng</button>
-    <button class="it" data-go="cho:th">Tháng</button>
-    <button class="it" data-go="cho:tk" id="nvTk" hidden>Tài khoản chợ</button>
+    <div class="hd"><div class="logo"><i>R</i><div><b>Robot Văn phòng</b><span>Kế toán · Chợ</span></div></div><button class="ib" id="mini" title="Thu gọn / mở rộng menu" aria-label="Thu gọn menu" data-ic="dbl"></button></div>
+    <button class="cta" data-go="kt:new" data-ktsec title="Tạo phiếu trình"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="t">Tạo phiếu trình</span></button>
+    <div class="ls">
+      <div class="grp"><button class="it" data-go="cho:tq" data-ic="home">Trang chủ</button></div>
+      <button class="sec" data-sec="kt" data-ktsec><span>KẾ TOÁN</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="grp" data-ktsec>
+        <button class="it" data-go="kt:list" data-ic="doc">Phiếu trình<span class="bd" id="bdKt" hidden></span></button>
+        <button class="it" data-go="kt:report" data-ic="chart">Báo cáo</button>
+        <button class="it" data-go="kt:archive" data-ic="box">Lưu trữ</button>
+        <button class="it" data-go="kt:settings" data-ic="set" id="nvSet" hidden>Cài đặt</button>
+      </div>
+      <button class="sec" data-sec="nh"><span>CHỢ · NHẬP HÀNG</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="grp">
+        <button class="it" data-go="cho:hd" data-ic="rcp">Hóa đơn</button>
+        <button class="it" data-go="cho:mh" data-ic="pkg">Theo mặt hàng</button>
+        <button class="it" data-go="cho:bth" data-ic="tbl">Bảng tổng hợp</button>
+        <button class="it" data-go="cho:dc" data-ic="cmp">Đối chiếu</button>
+      </div>
+      <button class="sec" data-sec="dl"><span>CHỢ · DỮ LIỆU</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="grp">
+        <button class="it" data-go="cho:bg" data-ic="tag">Bảng giá &amp; so sánh</button>
+        <button class="it" data-go="cho:dm" data-ic="list">Danh mục hàng</button>
+        <button class="it" data-go="cho:th" data-ic="cal">Tháng</button>
+        <button class="it" data-go="cho:tk" data-ic="usr" id="nvTk" hidden>Tài khoản chợ</button>
+      </div>
+    </div>
     <div class="foot">
-      <div class="user"><div class="av" id="av">?</div><div><b id="un"></b><span id="ur"></span></div></div>
-      <div class="acts"><button id="pw">Đổi mật khẩu</button><button id="out">Đăng xuất</button></div>
+      <div class="av" id="av">?</div><div class="who"><b id="un"></b><span id="ur"></span></div>
+      <button class="ib" id="pw" title="Đổi mật khẩu" aria-label="Đổi mật khẩu" data-ic="key"></button>
+      <button class="ib" id="out" title="Đăng xuất" aria-label="Đăng xuất" data-ic="out"></button>
     </div>
   </nav>
   <div class="main">
@@ -134,7 +167,7 @@ function logout(){const t=LS.g('tk_token');if(t){try{fetch(KT_API,{method:'POST'
 /* ---- điều hướng ---- */
 function doc(k){try{return F[k]&&F[k].contentDocument}catch(e){return null}}
 function go(id,tries){cur=id;const [k,v]=id.split(':');
-  document.querySelectorAll('.it').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+  document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===id));{const it=document.querySelector('.it[data-go="'+id+'"]'),g=it&&it.closest('.grp'),sc=g&&g.previousElementSibling;if(sc&&sc.classList.contains('shut'))sc.click()}
   $('#tt').textContent=NAMES[id]||'';$('#tg').textContent=k==='kt'?'Kế toán':'Chợ';$('#tg').className='tag '+k;
   Object.keys(F).forEach(x=>F[x].hidden=x!==k);$('#app').classList.remove('open');
   if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);
@@ -143,6 +176,32 @@ function go(id,tries){cur=id;const [k,v]=id.split(':');
     else{const b=d.querySelector('#navs [data-v="'+(v==='new'?'list':v)+'"]');if(b){b.click();ok=true;if(v==='new'){const n=d.querySelector('#newBtn');if(n&&!n.hidden)setTimeout(()=>n.click(),60)}}}}
   if(!ok&&(tries||0)<40)setTimeout(()=>{if(cur===id)go(id,(tries||0)+1)},400)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(b.dataset.go);return}});
+
+/* ---- biểu tượng, nhóm thu gọn, chế độ thu nhỏ ---- */
+const IC={home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+doc:'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/>',
+chart:'<path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/>',
+box:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/>',
+set:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
+rcp:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+pkg:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+tbl:'<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 10h18M3 15h18M9 4v16"/>',
+cmp:'<path d="M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/>',
+tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+usr:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.4-3.4 3-5.5 6.5-5.5s6.1 2.1 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5c1.8.7 2.8 2.6 3 5.5"/>',
+key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/>',
+out:'<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3"/>',
+dbl:'<path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/>'};
+document.querySelectorAll('[data-ic]').forEach(e=>{const sv='<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[e.dataset.ic]+'</svg>';
+  if(e.classList.contains('it')){const n=[...e.childNodes];const t=document.createElement('span');t.className='t';n.filter(x=>x.nodeType===3).forEach(x=>t.appendChild(x));e.insertAdjacentHTML('afterbegin',sv);e.children[0].after(t);e.title=t.textContent.trim()}
+  else e.innerHTML=sv});
+let SH={};try{SH=JSON.parse(LS.g('vp-shut')||'{}')}catch(e){}
+document.querySelectorAll('.sec').forEach(b=>{b.classList.toggle('shut',!!SH[b.dataset.sec]);b.setAttribute('aria-expanded',!SH[b.dataset.sec]);
+  b.onclick=()=>{const k=b.dataset.sec;SH[k]=!SH[k];b.classList.toggle('shut',SH[k]);b.setAttribute('aria-expanded',!SH[k]);LS.s('vp-shut',JSON.stringify(SH))}});
+if(LS.g('vp-mini')==='1')$('#app').classList.add('mini');
+$('#mini').onclick=()=>{const m=$('#app').classList.toggle('mini');LS.s('vp-mini',m?'1':'0')};
 $('#mn').onclick=()=>$('#app').classList.toggle('open');
 $('#out').onclick=logout;
 $('#pw').onclick=()=>{if(me&&me.kt&&F.kt){go('kt:list');setTimeout(()=>{const b=doc('kt')&&doc('kt').querySelector('#pwBtn');b&&b.click()},300)}else{go('cho:tq');setTimeout(()=>{const b=doc('cho')&&doc('cho').querySelector('#who [data-a=pw]');b&&b.click()},300)}};
