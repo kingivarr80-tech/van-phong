@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot Văn phòng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{font:15px/1.45 Manrope,system-ui,sans-serif;color:#141414;background:#f6f7f9}
+button{font:inherit}
+/* login */
+.lg{min-height:100vh;display:grid;place-items:center;padding:24px;background:#141414}
+.lc{width:min(420px,100%);background:#fff;border-radius:20px;padding:30px 28px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo i{width:38px;height:38px;border-radius:11px;background:#ffd84a;color:#141414;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:17px}
+.logo b{font-size:18px}.logo span{display:block;font-size:12px;color:#8b8b8b;font-weight:600}
+.lc h1{font-size:28px;margin:22px 0 4px}.lc p{margin:0 0 18px;color:#5b6670;font-size:14px}
+.lc label{display:block;font-weight:700;font-size:13px;margin:12px 0 6px}
+.lc input{width:100%;height:46px;border:1.5px solid #e3e7eb;border-radius:12px;padding:0 14px;font:inherit;font-size:15px}
+.lc input:focus{outline:none;border-color:#141414}
+.lc button{width:100%;height:48px;margin-top:20px;border:0;border-radius:12px;background:#ffd84a;color:#141414;font-weight:800;font-size:15px;cursor:pointer}
+.lc .err{color:#c0322b;font-size:13px;min-height:18px;margin-top:10px}
+/* shell */
+.app{display:flex;height:100vh}
+.sb{width:240px;flex-shrink:0;background:#141414;color:#e7e7e7;display:flex;flex-direction:column;padding:18px 12px;gap:2px;overflow-y:auto}
+.sb .logo{padding:2px 8px 16px}.sb .logo b{color:#fff}
+.sb .sec{font-size:11px;font-weight:700;letter-spacing:.08em;color:#8b8b8b;padding:16px 12px 6px}
+.it{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;font-size:14px;color:#e7e7e7}
+.it:hover{background:#262626}.it:focus-visible{outline:2px solid #ffd84a}
+.it.on{background:#ffd84a;color:#141414;font-weight:700}
+.it .bd{margin-left:auto;min-width:20px;height:20px;padding:0 7px;border-radius:999px;background:#ffd84a;color:#141414;font-size:11px;font-weight:800;display:grid;place-items:center}
+.it.on .bd{background:#141414;color:#ffd84a}
+.it.new{color:#ffd84a;font-weight:700}
+.sb .foot{margin-top:auto;border-top:1px solid #2a2a2a;padding:12px 8px 0;display:flex;flex-direction:column;gap:8px}
+.sb .user{display:flex;align-items:center;gap:10px}
+.sb .av{width:32px;height:32px;border-radius:50%;background:#2f2f2f;color:#ffd84a;display:grid;place-items:center;font-weight:800}
+.sb .user b{color:#fff;font-size:14px}.sb .user span{display:block;font-size:12px;color:#a3a3a3}
+.sb .acts{display:flex;gap:6px}
+.sb .acts button{all:unset;cursor:pointer;font-size:12.5px;color:#cfcfcf;padding:6px 10px;border:1px solid #333;border-radius:8px}
+.sb .acts button:hover{border-color:#ffd84a;color:#ffd84a}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.tb{height:56px;display:flex;align-items:center;gap:12px;padding:0 20px;background:#fff;border-bottom:1px solid #e3e7eb}
+.tb h1{margin:0;font-size:18px;font-weight:800}
+.tb .tag{font-size:11px;font-weight:700;border-radius:6px;padding:3px 8px}
+.tag.kt{background:#eef2ff;color:#4f46e5}.tag.cho{background:#e6f6f3;color:#0f766e}
+.menu{all:unset;display:none;cursor:pointer;width:38px;height:38px;border-radius:10px;border:1px solid #e3e7eb;place-items:center}
+.fr{flex:1;position:relative}
+.fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.msg{position:absolute;inset:0;display:grid;place-items:center;color:#5b6670;text-align:center;padding:24px}
+@media(max-width:860px){
+  .sb{position:fixed;inset:0 auto 0 0;z-index:20;transform:translateX(-100%);transition:transform .2s}
+  .app.open .sb{transform:none;box-shadow:0 0 0 100vmax rgb(0 0 0/.4)}
+  .menu{display:grid}
+}
+</style>
+</head>
+<body>
+<div class="lg" id="lg" hidden>
+  <form class="lc" id="lf">
+    <div class="logo"><i>R</i><div><b>Robot Văn phòng</b><span>Kế toán · Chợ</span></div></div>
+    <h1>Đăng nhập</h1>
+    <p>Dùng tài khoản Robot Kế toán (hoặc tài khoản Robot chợ).</p>
+    <label for="lu">Tên đăng nhập</label><input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false">
+    <label for="lp">Mật khẩu</label><input id="lp" type="password" autocomplete="current-password">
+    <div class="err" id="le"></div>
+    <button type="submit" id="lb">Đăng nhập</button>
+  </form>
+</div>
+
+<div class="app" id="app" hidden>
+  <nav class="sb" aria-label="Menu chính">
+    <div class="logo"><i>R</i><div><b>Robot Văn phòng</b><span>Kế toán · Chợ</span></div></div>
+    <button class="it" data-go="cho:tq">Trang chủ</button>
+    <div class="sec" data-ktsec>KẾ TOÁN</div>
+    <button class="it" data-go="kt:list" data-ktsec>Phiếu trình<span class="bd" id="bdKt" hidden></span></button>
+    <button class="it new" data-go="kt:new" data-ktsec>+ Tạo phiếu trình</button>
+    <button class="it" data-go="kt:report" data-ktsec>Báo cáo</button>
+    <button class="it" data-go="kt:archive" data-ktsec>Lưu trữ</button>
+    <button class="it" data-go="kt:settings" data-ktsec id="nvSet" hidden>Cài đặt</button>
+    <div class="sec">CHỢ</div>
+    <button class="it" data-go="cho:hd">Hóa đơn</button>
+    <button class="it" data-go="cho:mh">Theo mặt hàng</button>
+    <button class="it" data-go="cho:bth">Bảng tổng hợp</button>
+    <button class="it" data-go="cho:dc">Đối chiếu</button>
+    <button class="it" data-go="cho:bg">Bảng giá &amp; so sánh</button>
+    <button class="it" data-go="cho:dm">Danh mục hàng</button>
+    <button class="it" data-go="cho:th">Tháng</button>
+    <button class="it" data-go="cho:tk" id="nvTk" hidden>Tài khoản chợ</button>
+    <div class="foot">
+      <div class="user"><div class="av" id="av">?</div><div><b id="un"></b><span id="ur"></span></div></div>
+      <div class="acts"><button id="pw">Đổi mật khẩu</button><button id="out">Đăng xuất</button></div>
+    </div>
+  </nav>
+  <div class="main">
+    <div class="tb"><button class="menu" id="mn" aria-label="Mở menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><h1 id="tt">Trang chủ</h1><span class="tag cho" id="tg">Chợ</span></div>
+    <div class="fr" id="fr"></div>
+  </div>
+</div>
+
+<script>
+const CHO_API='https://script.google.com/macros/s/AKfycbybjcT0-eqKTicyagATE_QD_wx4zZ4ADIB8QXM97Ap403zzlxUT6tpNFbyv-yCWA166Jw/exec';
+const KT_API='https://script.google.com/macros/s/AKfycbxhRapjPrrEqfirtZ-3XMtkDzWgQZdJeACeUFebyjxpY9jMTqgjBnrpWzQd0v2ffDWR/exec';
+const CHO_URL='../nhap-hang/',KT_URL='../robot-ke-toan/',KT_FULL='https://kingivarr80-tech.github.io/robot-ke-toan/';
+const $=s=>document.querySelector(s),LS={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},r:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const NAMES={'cho:tq':'Trang chủ','cho:hd':'Hóa đơn','cho:mh':'Theo mặt hàng','cho:bth':'Bảng tổng hợp','cho:dc':'Đối chiếu','cho:bg':'Bảng giá & so sánh','cho:dm':'Danh mục hàng','cho:th':'Tháng','cho:tk':'Tài khoản chợ','kt:list':'Phiếu trình','kt:new':'Tạo phiếu trình','kt:report':'Báo cáo','kt:archive':'Lưu trữ','kt:settings':'Cài đặt'};
+let me=null,cur='cho:tq',F={},LOGX=0;
+try{me=JSON.parse(LS.g('nh-me')||'null')}catch(e){}
+
+/* ---- đăng nhập một lần cho cả hai ---- */
+$('#lf').addEventListener('submit',async e=>{e.preventDefault();const u=$('#lu').value.trim(),p=$('#lp').value;$('#le').textContent='Đang đăng nhập…';$('#lb').disabled=true;
+  try{const j=await fetch(CHO_API,{method:'POST',body:JSON.stringify({action:'login',user:u,pass:p})}).then(r=>r.json());
+    if(!j.ok){$('#le').textContent=j.loi||'Không đăng nhập được';return}
+    LS.s('nh-token',j.token);LS.s('nh-me',JSON.stringify(j.me));me=j.me;LS.r('nh-kt');LS.r('tk_token');
+    if(j.me.kt){try{const k=await fetch(KT_API,{method:'POST',body:JSON.stringify({fn:'dangNhap',args:[u,p]})}).then(r=>r.json());if(k.ok){LS.s('nh-kt',k.data.token);LS.s('tk_token',k.data.token)}}catch(e){}}
+    $('#lp').value='';$('#le').textContent='';start();
+  }catch(err){$('#le').textContent='Không kết nối được máy chủ'}finally{$('#lb').disabled=false}});
+
+function start(){
+  $('#lg').hidden=true;$('#app').hidden=false;
+  $('#un').textContent=me?me.ten:'';$('#av').textContent=((me&&me.ten)||'?').trim().split(/\s+/).pop().charAt(0).toUpperCase();
+  $('#ur').textContent=me&&me.kt?({quan_tri:'Quản trị',ke_toan:'Kế toán',duyet:'Duyệt',trinh:'Trình',xem:'Chỉ xem'}[me.ktVaiTro]||'Nhân viên'):(me&&me.vaiTro==='admin'?'Quản trị chợ':'Nhân viên chợ');
+  const hasKt=!!LS.g('tk_token');document.querySelectorAll('[data-ktsec]').forEach(e=>e.hidden=!hasKt);
+  mk('cho',CHO_URL+'?embed=1');if(hasKt)mk('kt',KT_URL+'?embed=1');
+  const h=location.hash.slice(1);go(NAMES[h]&&(h.startsWith('cho')||hasKt)?h:'cho:tq');
+  setInterval(tick,700);badge();setInterval(badge,60000);
+}
+function mk(k,src){if(F[k])return;const f=document.createElement('iframe');f.title=k==='kt'?'Robot Kế toán':'Robot chợ';f.src=src;f.hidden=true;$('#fr').appendChild(f);F[k]=f}
+function logout(){const t=LS.g('tk_token');if(t){try{fetch(KT_API,{method:'POST',body:JSON.stringify({fn:'dangXuat',args:[t]})})}catch(e){}}
+  ['nh-token','nh-me','nh-kt','tk_token'].forEach(LS.r);location.hash='';location.reload()}
+
+/* ---- điều hướng ---- */
+function doc(k){try{return F[k]&&F[k].contentDocument}catch(e){return null}}
+function go(id,tries){cur=id;const [k,v]=id.split(':');
+  document.querySelectorAll('.it').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+  $('#tt').textContent=NAMES[id]||'';$('#tg').textContent=k==='kt'?'Kế toán':'Chợ';$('#tg').className='tag '+k;
+  Object.keys(F).forEach(x=>F[x].hidden=x!==k);$('#app').classList.remove('open');
+  if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);
+  const d=doc(k);let ok=false;
+  if(d){if(k==='cho'){const b=d.querySelector('#tabs [data-t="'+v+'"]');if(b){b.click();ok=true}}
+    else{const b=d.querySelector('#navs [data-v="'+(v==='new'?'list':v)+'"]');if(b){b.click();ok=true;if(v==='new'){const n=d.querySelector('#newBtn');if(n&&!n.hidden)setTimeout(()=>n.click(),60)}}}}
+  if(!ok&&(tries||0)<40)setTimeout(()=>{if(cur===id)go(id,(tries||0)+1)},400)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(b.dataset.go);return}});
+$('#mn').onclick=()=>$('#app').classList.toggle('open');
+$('#out').onclick=logout;
+$('#pw').onclick=()=>{if(me&&me.kt&&F.kt){go('kt:list');setTimeout(()=>{const b=doc('kt')&&doc('kt').querySelector('#pwBtn');b&&b.click()},300)}else{go('cho:tq');setTimeout(()=>{const b=doc('cho')&&doc('cho').querySelector('#who [data-a=pw]');b&&b.click()},300)}};
+
+/* ---- giao diện chung vàng đen cho hai phần mềm bên trong ---- */
+const CSS_CHO=`header .top h1,#tabs,#who{display:none!important}header .top{justify-content:flex-end}`;
+const CSS_KT=`:root{--pri:#141414!important;--pri2:#ffd84a!important;--grad:#141414!important}
+body{font-family:Manrope,system-ui,sans-serif}
+.hero{background:#141414!important;border-radius:0!important;padding-bottom:22px!important}.hero::after{display:none!important}
+.hero .nav,.hero .me{display:none!important}.hero h1{text-shadow:none!important}.hero .top{margin-top:4px!important}
+.hero .btn.pri{background:#ffd84a!important;color:#141414!important;border-color:#ffd84a!important;box-shadow:none!important}
+.btn.pri{background:#141414!important;border-color:#141414!important;color:#fff!important;box-shadow:none!important}
+.fig{background:#262626!important;border-color:#333!important;box-shadow:none!important}.fig.on{background:#ffd84a!important;color:#141414!important}
+.fig::after{background:#333!important;border-color:#444!important}`;
+function tick(){
+  for(const k of Object.keys(F)){const d=doc(k);if(!d||!d.head||d.getElementById('vpx'))continue;
+    const s=d.createElement('style');s.id='vpx';s.textContent=k==='kt'?CSS_KT:CSS_CHO;d.head.appendChild(s);
+    if(k==='cho')d.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(a&&a.href.indexOf(KT_FULL)===0&&F.kt){e.preventDefault();go('kt:list')}},true);
+    if(cur.startsWith(k))go(cur)}
+  const dk=doc('kt'),dc=doc('cho');
+  if(dk){const s=dk.querySelector('#navSet');$('#nvSet').hidden=!(s&&!s.hidden)}
+  if(dc){const t=dc.querySelector('#tabs [data-t=tk]');$('#nvTk').hidden=!(t&&!t.hidden);if(dc.querySelector('#login:not([hidden])')){if(++LOGX>3){['nh-token','nh-me'].forEach(LS.r);location.reload()}}else LOGX=0}
+}
+async function badge(){const t=LS.g('tk_token');if(!t)return;
+  try{const j=await fetch(KT_API,{method:'POST',body:JSON.stringify({fn:'taiDuLieu',args:[t]})}).then(r=>r.json());if(!j.ok)return;
+    const id=j.data.me.id,n=(j.data.phieu||[]).filter(p=>!p.luuTru&&p.trangThai==='cho_duyet'&&p.buoc&&p.buoc[p.hienTai||0]&&p.buoc[p.hienTai||0].ai===id).length;
+    $('#bdKt').textContent=n;$('#bdKt').hidden=!n}catch(e){}}
+
+if(LS.g('nh-token')&&me)start();else $('#lg').hidden=false;
+</script>
+</body>
+</html>
