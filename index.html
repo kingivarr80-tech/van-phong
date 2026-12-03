@@ -121,6 +121,7 @@ button{font:inherit}
 .fd input,.fd select{width:100%;height:40px;border:1.5px solid #e3e7eb;border-radius:10px;padding:0 12px;font:inherit;font-size:14px;background:#fff}
 .fd input:focus,.fd select:focus{outline:none;border-color:#141414}.fd input[readonly]{background:#f6f7f9;color:#6b7280}
 .fd .row{display:flex;gap:6px}.btn2{all:unset;cursor:pointer;border:1px solid #e3e7eb;border-radius:10px;padding:0 12px;font-size:13px;font-weight:700;white-space:nowrap}
+.vh{display:block;font-size:12px;color:#6b7280;margin-top:5px;line-height:1.4}
 .mkx{font-size:13px;color:#3f4650;margin-top:10px}.lk{all:unset;cursor:pointer;color:#2563eb;font-weight:700}
 .ed .bar .st b{color:#141414}
 @media(max-width:860px){.fg{grid-template-columns:1fr}.pq{grid-template-columns:1fr}.ul{max-height:260px}.vs{padding:14px}}
@@ -284,7 +285,8 @@ body{font-family:Manrope,system-ui,sans-serif}
 .hero .btn.pri{background:#ffd84a!important;color:#141414!important;border-color:#ffd84a!important;box-shadow:none!important}
 .btn.pri{background:#141414!important;border-color:#141414!important;color:#fff!important;box-shadow:none!important}
 .fig{background:#262626!important;border-color:#333!important;box-shadow:none!important}.fig.on{background:#ffd84a!important;color:#141414!important}
-.fig::after{background:#333!important;border-color:#444!important}`;
+.fig::after{background:#333!important;border-color:#444!important}
+#vSet>.card:first-child{display:none!important}`;
 function tick(){
   for(const k of Object.keys(F)){const d=doc(k);if(!d||!d.head||d.getElementById('vpx'))continue;
     const s=d.createElement('style');s.id='vpx';s.textContent=k==='kt'?CSS_KT:CSS_CHO;d.head.appendChild(s);
@@ -304,6 +306,7 @@ let SEL=null,DR=undefined,VQ='';
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const svg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';
 function plan(u){if(u.admin)return 'Toàn quyền';if(!u.muc)return 'Tất cả';const n=u.muc.filter(x=>ITEMS.indexOf(x)>=0&&(u.nguon==='kt'||x.startsWith('cho:'))).length;return n?n+' mục':'Không mục nào'}
+const VTD={quan_tri:'Quản lý tài khoản, cài đặt, mẫu phiếu, lưu trữ, xóa phiếu. Cũng trình và duyệt được.',ke_toan:'Trình, duyệt và xác nhận đã chi (số chứng từ, ngày chi).',duyet:'Tạo phiếu và có tên trong danh sách chọn người duyệt.',trinh:'Tạo phiếu, không có tên trong danh sách người duyệt.',xem:'Xem và in phiếu, không tạo phiếu.'};
 const VTK={quan_tri:'Quản trị',ke_toan:'Kế toán',duyet:'Trình và duyệt',trinh:'Chỉ trình',xem:'Chỉ xem'};
 let KTU=null,ACC=[];
 const canKT=()=>!!(me&&me.kt&&me.ktVaiTro==='quan_tri'&&HASKT);
@@ -325,7 +328,7 @@ function fAcc(u){const isNew=!u,kt=isNew?canKT():u.nguon==='kt';
   const inp=(id,lb,val,ex)=>'<div class="fd"><label for="'+id+'">'+lb+'</label><input id="'+id+'" value="'+esc(val||'')+'" '+(ex||'')+'></div>';
   let h='<div class="fg">';
   if(kt){h+=inp('aHo','Họ tên *',k.hoTen,'maxlength="60"')+inp('aTen','Tên đăng nhập *',k.tenDangNhap,'maxlength="30" autocapitalize="none" spellcheck="false"')+inp('aCv','Chức vụ',k.chucVu,'maxlength="60"')+inp('aSdt','Số điện thoại (Zalo)',k.sdt,'maxlength="20" inputmode="tel"')+
-    '<div class="fd"><label for="aVt">Vai trò</label><select id="aVt"'+(self?' disabled':'')+'>'+Object.keys(VTK).map(x=>'<option value="'+x+'"'+((k.vaiTro||'duyet')===x?' selected':'')+'>'+VTK[x]+'</option>').join('')+'</select></div>'}
+    '<div class="fd"><label for="aVt">Vai trò</label><select id="aVt"'+(self?' disabled':'')+'>'+Object.keys(VTK).map(x=>'<option value="'+x+'"'+((k.vaiTro||'duyet')===x?' selected':'')+'>'+VTK[x]+'</option>').join('')+'</select><small class="vh" id="aVh">'+VTD[k.vaiTro||'duyet']+'</small></div>'}
   else{h+=inp('aHo','Họ tên *',u?u.ten:'','maxlength="60"')+inp('aTen','Tên đăng nhập *',u?u.user:'','maxlength="30" autocapitalize="none" spellcheck="false"'+(u?' readonly':''))+
     '<div class="fd"><label for="aVt">Vai trò</label><select id="aVt"'+(u&&u.user==='admin'?' disabled':'')+'><option value="user">Nhân viên chợ</option><option value="admin"'+(u&&u.vt==='admin'?' selected':'')+'>Quản trị chợ</option></select></div>'}
   h+='<div class="fd"><label for="aMk">'+(isNew?'Mật khẩu ban đầu *':'Đặt lại mật khẩu (để trống nếu không đổi)')+'</label><div class="row"><input id="aMk" maxlength="60" autocomplete="new-password"><button type="button" class="btn2" id="aGen">Tạo ngẫu nhiên</button></div></div></div>';
@@ -364,7 +367,7 @@ async function accSave(){const isNew=SEL==='__new',u=isNew?null:ACC.find(x=>x.us
     merge();SEL=nu;DR=undefined;vsDraw();const s2=$('#aSt');if(s2)s2.innerHTML='✓ Đã lưu.'+(mk?' Gửi cho người dùng — tên đăng nhập: <b>'+esc(ten)+'</b>, mật khẩu: <b>'+esc(mk)+'</b>':'')}
   catch(err){st.textContent='Không lưu được: '+err.message;b.disabled=false}}
 $('#vs').addEventListener('input',e=>{if(e.target.id==='vsQ'){VQ=e.target.value.trim().toLowerCase();vsDraw()}});
-$('#vs').addEventListener('change',e=>{const c=e.target.closest('input[data-id]');if(!c)return;const u=ACC.find(x=>x.user===SEL);let cur=vsCur();cur=cur===null?ITEMS.filter(i=>u.nguon==='kt'||i.startsWith('cho:')):cur.slice();
+$('#vs').addEventListener('change',e=>{if(e.target.id==='aVt'&&$('#aVh')){$('#aVh').textContent=VTD[e.target.value]||'';return}const c=e.target.closest('input[data-id]');if(!c)return;const u=ACC.find(x=>x.user===SEL);let cur=vsCur();cur=cur===null?ITEMS.filter(i=>u.nguon==='kt'||i.startsWith('cho:')):cur.slice();
   const id=c.dataset.id;cur=cur.filter(x=>x!==id);if(c.checked)cur.push(id);DR=cur;vsDraw()});
 $('#vs').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const u=ACC.find(x=>x.user===SEL);
   if(b.dataset.u||b.id==='vsAdd'){if(DR!==undefined&&!confirm2())return;SEL=b.id==='vsAdd'?'__new':b.dataset.u;DR=undefined;vsDraw();return}
