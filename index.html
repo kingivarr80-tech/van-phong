@@ -173,6 +173,7 @@ button{font:inherit}
         <button class="it" data-go="cho:mh" data-ic="pkg">Theo mặt hàng</button>
         <button class="it" data-go="cho:bth" data-ic="tbl">Bảng tổng hợp</button>
         <button class="it" data-go="cho:dc" data-ic="cmp">Đối chiếu</button>
+        <button class="it" data-go="cho:bc" data-ic="chart">Báo cáo chi phí tháng</button>
       </div>
       <button class="sec" data-sec="dl"><span>CHỢ · DỮ LIỆU</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
       <div class="grp">
@@ -203,7 +204,7 @@ const CHO_API='https://script.google.com/macros/s/AKfycbybjcT0-eqKTicyagATE_QD_w
 const KT_API='https://script.google.com/macros/s/AKfycbxhRapjPrrEqfirtZ-3XMtkDzWgQZdJeACeUFebyjxpY9jMTqgjBnrpWzQd0v2ffDWR/exec';
 const CHO_URL='../nhap-hang/',KT_URL='../robot-ke-toan/',KT_FULL='https://kingivarr80-tech.github.io/robot-ke-toan/';
 const $=s=>document.querySelector(s),LS={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},r:k=>{try{localStorage.removeItem(k)}catch(e){}}};
-const NAMES={'cho:tq':'Trang chủ','cho:hd':'Hóa đơn','cho:mh':'Theo mặt hàng','cho:bth':'Bảng tổng hợp','cho:dc':'Đối chiếu','cho:bg':'Bảng giá & so sánh','cho:dm':'Danh mục hàng','cho:th':'Tháng','cho:tk':'Tài khoản chợ','kt:list':'Phiếu trình','kt:new':'Tạo phiếu trình','kt:report':'Báo cáo','kt:archive':'Lưu trữ','kt:settings':'Cài đặt Kế toán','vp:set':'Tài khoản & phân quyền'};
+const NAMES={'cho:tq':'Trang chủ','cho:hd':'Hóa đơn','cho:mh':'Theo mặt hàng','cho:bth':'Bảng tổng hợp','cho:dc':'Đối chiếu','cho:bc':'Báo cáo chi phí tháng','cho:bg':'Bảng giá & so sánh','cho:dm':'Danh mục hàng','cho:th':'Tháng','cho:tk':'Tài khoản chợ','kt:list':'Phiếu trình','kt:new':'Tạo phiếu trình','kt:report':'Báo cáo','kt:archive':'Lưu trữ','kt:settings':'Cài đặt Kế toán','vp:set':'Tài khoản & phân quyền'};
 let me=null,cur='cho:tq',F={},LOGX=0,Q=null,ADMIN=false,PQU=null,HASKT=false;
 try{Q=JSON.parse(LS.g('vp-q')||'null')}catch(e){}
 const api=(action,o)=>fetch(CHO_API,{method:'POST',body:JSON.stringify(Object.assign({action:action,token:LS.g('nh-token')},o||{}))}).then(r=>r.json());
@@ -230,8 +231,8 @@ async function start(){
   setInterval(tick,700);badge();setInterval(badge,60000);
 }
 /* ---- phân quyền từng mục ---- */
-const ITEMS=['kt:list','kt:new','kt:report','kt:archive','cho:tq','cho:hd','cho:mh','cho:bth','cho:dc','cho:bg','cho:dm','cho:th'];
-function can(id){if(id==='vp:set')return ADMIN;if(id.startsWith('kt:')&&!HASKT)return false;if(id==='kt:settings'||id==='cho:tk')return true;return ADMIN||!Q||Q.indexOf(id)>=0}
+const ITEMS=['kt:list','kt:new','kt:report','kt:archive','cho:tq','cho:hd','cho:mh','cho:bth','cho:dc','cho:bc','cho:bg','cho:dm','cho:th'];
+function can(id){if(id==='vp:set')return ADMIN;if(id.startsWith('kt:')&&!HASKT)return false;if(id==='kt:settings'||id==='cho:tk')return true;return ADMIN||!Q||Q.indexOf(id)>=0||(id==='cho:bc'&&Q.indexOf('cho:tq')>=0)}
 function firstOk(){return ITEMS.find(can)||'vp:set'}
 function applyQ(){document.querySelectorAll('[data-go]').forEach(b=>{const id=b.dataset.go;if(id==='kt:settings'||id==='cho:tk')return;b.hidden=!can(id)});secVis()}
 function secVis(){document.querySelectorAll('.sec').forEach(sc=>{const g=sc.nextElementSibling;sc.hidden=!g||![...g.querySelectorAll('.it')].some(x=>!x.hidden)})}
@@ -306,8 +307,8 @@ function tick(){
   if(dc){if(dc.querySelector('#login:not([hidden])')){if(++LOGX>3){['nh-token','nh-me'].forEach(LS.r);location.reload()}}else LOGX=0}
 }
 /* ---- trang Thiết lập chung ---- */
-const GRPS=[['KẾ TOÁN',['kt:list','kt:new','kt:report','kt:archive']],['CHỢ · NHẬP HÀNG',['cho:tq','cho:hd','cho:mh','cho:bth','cho:dc']],['CHỢ · DỮ LIỆU',['cho:bg','cho:dm','cho:th']]];
-const ICO={'kt:list':'doc','kt:new':'plus','kt:report':'chart','kt:archive':'box','cho:tq':'home','cho:hd':'rcp','cho:mh':'pkg','cho:bth':'tbl','cho:dc':'cmp','cho:bg':'tag','cho:dm':'list','cho:th':'cal'};
+const GRPS=[['KẾ TOÁN',['kt:list','kt:new','kt:report','kt:archive']],['CHỢ · NHẬP HÀNG',['cho:tq','cho:hd','cho:mh','cho:bth','cho:dc','cho:bc']],['CHỢ · DỮ LIỆU',['cho:bg','cho:dm','cho:th']]];
+const ICO={'kt:list':'doc','kt:new':'plus','kt:report':'chart','kt:archive':'box','cho:tq':'home','cho:hd':'rcp','cho:mh':'pkg','cho:bth':'tbl','cho:dc':'cmp','cho:bc':'chart','cho:bg':'tag','cho:dm':'list','cho:th':'cal'};
 const LBL=Object.assign({},NAMES,{'cho:tq':'Trang chủ (tổng quan chợ)'});
 const VTN={quan_tri:'Quản trị',ke_toan:'Kế toán',duyet:'Duyệt',trinh:'Trình',xem:'Chỉ xem',admin:'Quản trị chợ',user:'Nhân viên chợ'};
 let SEL=null,DR=undefined,VQ='';
