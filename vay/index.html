@@ -102,7 +102,7 @@ dialog.wide{width:min(1100px,96vw)}.pv .t td small{display:block}.prt div{font-s
  <div class="top"><h1>Theo dõi lãi vay</h1><span class="sync" id="sync"></span><div id="who"></div></div>
  <nav id="tabs"><button data-t="ds" class="on">Tổng hợp khoản vay</button><button data-t="lt">Lịch trả lãi tháng</button><button data-t="nk">Nhật ký nhận / trả</button><button data-t="vh">Vay hộ</button></nav>
 </div></header>
-<form id="login" hidden><h2>Đăng nhập</h2><p class="lead">Dùng tài khoản Robot Văn phòng.</p><label for="lu">Tên đăng nhập</label><input id="lu" autocomplete="username" autocapitalize="none"><label for="lp">Mật khẩu</label><input id="lp" type="password" autocomplete="current-password"><div class="err" id="le"></div><button class="btn pri" style="width:100%;justify-content:center;margin-top:6px">Đăng nhập</button></form>
+<form id="login" hidden><h2>Đăng nhập</h2><p class="lead">Dùng tài khoản Robot Chân Dài của Khải.</p><label for="lu">Tên đăng nhập</label><input id="lu" autocomplete="username" autocapitalize="none"><label for="lp">Mật khẩu</label><input id="lp" type="password" autocomplete="current-password"><div class="err" id="le"></div><button class="btn pri" style="width:100%;justify-content:center;margin-top:6px">Đăng nhập</button></form>
 <main class="wrap" id="main" hidden>
  <section class="sec on" id="s-ds"></section>
  <section class="sec" id="s-lt"></section>
@@ -336,7 +336,7 @@ async function impGo(){const R=IMP;if(!R)return;const btn=dlgf.querySelector('[d
 let ejP=null;const ej=()=>window.ExcelJS?Promise.resolve():(ejP??=new Promise((ok,no)=>{const s=document.createElement('script');s.src=EJ_SRC;s.onload=ok;s.onerror=()=>{ejP=null;no(new Error('Không tải được thư viện Excel, kiểm tra mạng'))};document.head.appendChild(s)}));
 const FILL=c=>({type:'pattern',pattern:'solid',fgColor:{argb:c}}),LN={style:'thin',color:{argb:'FF8C99A3'}},BD={top:LN,left:LN,bottom:LN,right:LN};
 /* rows: {v:[...], t:'k'|'g'|'f', span:[c1,c2]}; cols: {w, a:'left'|'center'|'right', f:numFmt, wrap} */
-async function xBuild(o){await ej();const n=o.head.length,wb=new ExcelJS.Workbook(),FN='Times New Roman';wb.creator='Robot Văn phòng';
+async function xBuild(o){await ej();const n=o.head.length,wb=new ExcelJS.Workbook(),FN='Times New Roman';wb.creator='Robot Chân Dài của Khải';
  const top=o.titles.length+1,ws=wb.addWorksheet(o.sheet,{pageSetup:{paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,horizontalCentered:true,margins:{left:0.3,right:0.3,top:0.45,bottom:0.45,header:0.2,footer:0.2}},views:[{state:'frozen',ySplit:top+1}],headerFooter:{oddFooter:'&C&"Times New Roman"&9Trang &P / &N'}});
  ws.columns=o.cols.map(c=>({width:c.w}));
  o.titles.forEach(t=>{const r=ws.addRow([t.v]);ws.mergeCells(r.number,1,r.number,n);const c=r.getCell(1);c.font={name:FN,size:t.s||12,bold:!!t.b,italic:!!t.i,color:{argb:t.c||'FF101418'}};c.alignment={horizontal:t.l?'left':'center',vertical:'middle',wrapText:true};r.height=t.h||(t.s>13?24:17)});
@@ -393,7 +393,7 @@ dlgf.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPU
 dlgf.addEventListener('submit',e=>{if(e.submitter&&e.submitter.value==='x')return;e.preventDefault()});
 
 /* ---------- đăng nhập ---------- */
-function showLogin(msg){if(EMBED){sync(msg||'Cần đăng nhập lại trong Robot Văn phòng',true);return}$('#main').hidden=true;$('#login').hidden=false;$('#le').textContent=msg||''}
+function showLogin(msg){if(EMBED){sync(msg||'Cần đăng nhập lại trong Robot Chân Dài của Khải',true);return}$('#main').hidden=true;$('#login').hidden=false;$('#le').textContent=msg||''}
 $('#login').addEventListener('submit',async e=>{e.preventDefault();$('#le').textContent='Đang đăng nhập…';try{const j=await fetch(API,{method:'POST',body:JSON.stringify({action:'login',user:$('#lu').value.trim(),pass:$('#lp').value})}).then(r=>r.json());if(!j.ok){$('#le').textContent=j.loi||'Không đăng nhập được';return}LS.s('nh-token',j.token);LS.s('nh-me',JSON.stringify(j.me));me=j.me;$('#lp').value='';$('#login').hidden=true;boot()}catch(err){$('#le').textContent='Không kết nối được máy chủ'}});
 function boot(){$('#who').innerHTML=EMBED?'':(me?esc(me.ten||me.user)+' · <button class="btn sm" data-a="logout">Đăng xuất</button>':'');load()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&loaded&&!dlg.open&&Date.now()-(boot.t||0)>60000){boot.t=Date.now();load()}});
