@@ -233,6 +233,7 @@ async function start(){
   $('#ur').textContent=me&&me.kt?({quan_tri:'Quản trị',ke_toan:'Kế toán',duyet:'Duyệt',trinh:'Trình',xem:'Chỉ xem'}[me.ktVaiTro]||'Nhân viên'):(me&&me.vaiTro==='admin'?'Quản trị chợ':'Nhân viên chợ');
   HASKT=!!LS.g('tk_token')||!!(me&&me.kt);ADMIN=!!(me&&me.vaiTro==='admin');if(ADMIN)Q=null;
   try{const j=await api('pq');if(j.ok){Q=j.muc||null;ADMIN=!!j.admin;PQU=j.users||null;LS.s('vp-q',JSON.stringify(Q))}else if(j.loi==='het_phien'){logout();return}}catch(e){}
+  HASKT=HASKT||ADMIN||!!(Q&&Q.some(x=>String(x).indexOf('kt:')===0));
   applyQ();
   if(ITEMS.some(i=>i.startsWith('cho:')&&can(i)))mk('cho',CHO_URL+'?embed=1');if(HASKT&&ITEMS.some(i=>i.startsWith('kt:')&&can(i)))mk('kt',KT_URL+'?embed=1');if(ITEMS.some(i=>i.startsWith('vay:')&&can(i)))mk('vay',VAY_URL+'?embed=1&v='+Date.now());
   const h=location.hash.slice(1);go(NAMES[h]?h:'cho:tq');
